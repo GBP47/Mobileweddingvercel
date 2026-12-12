@@ -80,7 +80,7 @@ export function PhotoSlideshowModal({
       role="dialog"
       aria-modal="true"
       aria-label="웨딩 사진 전체 화면 슬라이드 쇼"
-      className="fixed inset-0 z-50 bg-zinc-950 text-white flex flex-col justify-between select-none"
+      className="fixed inset-0 z-50 bg-[#1c1b1d] text-white flex flex-col justify-between select-none"
     >
       {/* Top Bar: Counter & Close */}
       <div className="relative z-20 flex items-center justify-between px-5 py-4">
@@ -122,7 +122,7 @@ export function PhotoSlideshowModal({
                 alt={photo.alt}
                 referrerPolicy="no-referrer"
                 draggable={false}
-                className="max-h-[74dvh] max-w-full w-auto object-contain rounded-lg grayscale-[15%]"
+                className="max-h-[74dvh] max-w-full w-auto object-contain "
               />
             </div>
           ))}

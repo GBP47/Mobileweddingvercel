@@ -35,7 +35,7 @@ export type KakaoShareOutcome = 'kakao-sdk' | 'web-share' | 'copied' | 'failed';
 export async function shareWeddingToKakao(): Promise<KakaoShareOutcome> {
   const pageUrl = window.location.href;
   const kakaoKey = import.meta.env.VITE_KAKAO_JS_KEY as string | undefined;
-  const imageUrl = new URL(WEDDING_DATA.photos[0].src, pageUrl).href;
+  const imageUrl = new URL('/images/og.jpg', pageUrl).href;
 
   if (kakaoKey && window.Kakao) {
     try {
@@ -46,7 +46,7 @@ export async function shareWeddingToKakao(): Promise<KakaoShareOutcome> {
         window.Kakao.Share.sendDefault({
           objectType: 'feed',
           content: {
-            title: `${WEDDING_DATA.groom.fullName} · ${WEDDING_DATA.bride.fullName} 결혼합니다`,
+            title: `${WEDDING_DATA.groom.fullName}, ${WEDDING_DATA.bride.fullName} 결혼합니다`,
             description: `${WEDDING_DATA.date.displayFull}\n${WEDDING_DATA.venue.fullName}`,
             imageUrl,
             link: {
@@ -71,12 +71,12 @@ export async function shareWeddingToKakao(): Promise<KakaoShareOutcome> {
     }
   }
 
-  const shareText = `${WEDDING_DATA.groom.fullName} · ${WEDDING_DATA.bride.fullName} 결혼합니다\n${WEDDING_DATA.date.displayFull}\n${WEDDING_DATA.venue.fullName}`;
+  const shareText = `${WEDDING_DATA.groom.fullName}, ${WEDDING_DATA.bride.fullName} 결혼합니다\n${WEDDING_DATA.date.displayFull}\n${WEDDING_DATA.venue.fullName}`;
 
   if (navigator.share) {
     try {
       await navigator.share({
-        title: `${WEDDING_DATA.groom.fullName} · ${WEDDING_DATA.bride.fullName} 모바일 청첩장`,
+        title: `${WEDDING_DATA.groom.fullName}, ${WEDDING_DATA.bride.fullName} 모바일 청첩장`,
         text: shareText,
         url: pageUrl,
       });

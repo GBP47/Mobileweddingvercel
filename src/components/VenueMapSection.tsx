@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Copy, ExternalLink, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 
 export function VenueMapSection() {
@@ -33,131 +33,96 @@ export function VenueMapSection() {
   return (
     <section
       id="map"
-      className="pt-8 pb-6 md:pt-10 md:pb-8 px-6 max-w-3xl mx-auto border-b border-stone-200/80"
+      className="bg-paper px-7 pt-20 pb-16"
       aria-labelledby="map-heading"
     >
-      {/* Header */}
-      <div className="text-center mb-4">
-        <h2
-          id="map-heading"
-          className="font-editorial text-lg md:text-xl font-medium text-zinc-900 mb-3 tracking-wide"
-        >
+      <div className="max-w-md mx-auto">
+        <h2 id="map-heading" className="font-editorial text-[20px] text-ink mb-8">
           오시는 길
         </h2>
-        <p className="text-[15px] font-medium text-zinc-900 mb-1">
-          {WEDDING_DATA.venue.fullName}
-        </p>
-        <p className="text-sm text-stone-600 mb-4">
-          {WEDDING_DATA.venue.address}
-        </p>
+
+        <p className="text-[16px] font-medium text-ink">{WEDDING_DATA.venue.name}</p>
+        <p className="text-[14px] text-ink/80 mt-0.5">{WEDDING_DATA.venue.hall}</p>
+        <div className="mt-3 flex items-center gap-3 text-[13px] text-mute">
+          <span>{WEDDING_DATA.venue.address}</span>
+          <button
+            type="button"
+            onClick={() => void handleCopyAddress()}
+            className="min-h-[44px] -my-3 px-1 text-ink/80 underline decoration-ink/30 underline-offset-4 hover:text-ink cursor-pointer shrink-0"
+            aria-live="polite"
+          >
+            {addressCopied ? '복사했어요' : '복사'}
+          </button>
+        </div>
 
         <button
           type="button"
-          onClick={() => void handleCopyAddress()}
-          className="min-h-[40px] px-3.5 py-1.5 border border-stone-300 rounded text-xs text-zinc-700 hover:bg-stone-100 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          onClick={() => setShowFullMapModal(true)}
+          aria-label="약도 크게 보기"
+          className="mt-7 block w-full border border-line bg-white overflow-hidden cursor-zoom-in"
         >
-          {addressCopied ? (
-            <>
-              <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-              <span className="text-emerald-700">주소 복사됨</span>
-            </>
+          {!mapImageError ? (
+            <img
+              src={WEDDING_DATA.venue.mapImage}
+              alt="밀리토피아호텔 웨딩센터 약도 및 남위례역 확대도"
+              loading="lazy"
+              onError={() => setMapImageError(true)}
+              className="w-full h-auto block"
+            />
           ) : (
-            <>
-              <Copy className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
-              <span>주소 복사</span>
-            </>
+            <span className="block py-20 px-6 text-center text-sm text-mute">
+              약도를 불러오지 못했습니다. 아래 지도 앱으로 확인해 주세요.
+            </span>
           )}
         </button>
-      </div>
 
-      {/* Venue Map Image (Click to open Kakao/Naver Navigation) */}
-      <div className="mb-4">
-        <div className="border border-stone-200/80 bg-[#F7F3ED] overflow-hidden">
-          <div className="relative w-full">
-            {!mapImageError ? (
-              <img
-                src={WEDDING_DATA.venue.mapImage}
-                alt="밀리토피아호텔 웨딩센터 약도 및 남위례역 확대도"
-                referrerPolicy="no-referrer"
-                onError={() => setMapImageError(true)}
-                className="w-full h-auto block object-contain"
-              />
-            ) : (
-              <div className="py-20 px-6 text-center text-sm text-stone-600">
-                {WEDDING_DATA.venue.fullName} · {WEDDING_DATA.venue.address}
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2 mt-2">
-          <button
-            type="button"
-            onClick={() => setShowFullMapModal(true)}
-            className="col-span-2 min-h-[44px] px-4 py-2.5 border border-stone-300 bg-white text-sm font-medium text-zinc-800 hover:bg-stone-50 cursor-pointer"
-          >
-            약도 크게 보기
-          </button>
+        <div className="mt-2 grid grid-cols-2 gap-px bg-line border border-line">
           <a
             href={WEDDING_DATA.venue.kakaoMapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] px-2 py-2.5 border border-stone-300 bg-white text-xs md:text-sm font-medium text-zinc-800 hover:bg-stone-50 inline-flex items-center justify-center gap-1.5 transition-colors"
+            className="min-h-[48px] bg-paper text-[13px] text-ink inline-flex items-center justify-center hover:bg-white transition-colors"
           >
-            <span>카카오맵 길찾기</span>
-            <ExternalLink className="w-3.5 h-3.5 text-stone-400" aria-hidden="true" />
+            카카오맵으로 열기
           </a>
           <a
             href={WEDDING_DATA.venue.naverMapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] px-2 py-2.5 border border-stone-300 bg-white text-xs md:text-sm font-medium text-zinc-800 hover:bg-stone-50 inline-flex items-center justify-center gap-1.5 transition-colors"
+            className="min-h-[48px] bg-paper text-[13px] text-ink inline-flex items-center justify-center hover:bg-white transition-colors"
           >
-            <span>네이버 지도 길찾기</span>
-            <ExternalLink className="w-3.5 h-3.5 text-stone-400" aria-hidden="true" />
+            네이버 지도로 열기
           </a>
         </div>
-      </div>
 
-      {/* Exact Verbatim Transit Instructions */}
-      <div className="divide-y divide-stone-200/80 border-t border-stone-200/80">
-        {WEDDING_DATA.transitSections.map((section) => (
-          <div key={section.title} className="py-2.5">
-            <h3 className="text-sm font-semibold text-zinc-900 mb-2">
-              {section.title}
-            </h3>
-
-            <div className="space-y-2.5">
-              {section.groups.map((group, idx) => (
-                <div key={group.label ?? idx}>
-                  {group.label && (
-                    <p className="text-sm font-medium text-zinc-800 mb-1">
-                      {group.label}
-                    </p>
-                  )}
-                  <ul className="space-y-1 text-sm text-zinc-700 leading-relaxed">
-                    {group.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span className="text-stone-400 select-none" aria-hidden="true">
-                          ·
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            {section.footerNote && (
-              <div className="mt-3 pt-3 border-t border-stone-100 text-xs md:text-sm text-stone-600 space-y-0.5">
-                {section.footerNote.map((line) => (
-                  <p key={line}>{line}</p>
+        <div className="mt-12 space-y-9">
+          {WEDDING_DATA.transitSections.map((section) => (
+            <div key={section.title}>
+              <h3 className="text-[14px] font-semibold text-ink mb-3">{section.title}</h3>
+              <div className="space-y-4">
+                {section.groups.map((group, idx) => (
+                  <div key={group.label ?? idx}>
+                    {group.label && (
+                      <p className="text-[13px] text-mute mb-1">{group.label}</p>
+                    )}
+                    <ul className="space-y-1.5 text-[14px] text-ink/85 leading-[1.65]">
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </div>
-            )}
-          </div>
-        ))}
+              {section.footerNote && (
+                <div className="mt-3 text-[13px] text-mute space-y-0.5">
+                  {section.footerNote.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Fullscreen Map Modal */}
@@ -182,7 +147,7 @@ export function VenueMapSection() {
             alt="밀리토피아호텔 웨딩센터 약도 및 남위례역 확대도"
             referrerPolicy="no-referrer"
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90dvh] max-w-full bg-[#F7F3ED] object-contain"
+            className="max-h-[90dvh] max-w-full bg-white object-contain"
           />
         </div>
       )}

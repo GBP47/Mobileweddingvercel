@@ -17,8 +17,8 @@ const GBSY_PHOTOS: GalleryPhoto[] = GBSY_IMAGES.map(([path, src]) => {
   return {
     id: `gbsy-${number}`,
     src,
-    alt: `박기범 · 정수연 웨딩 사진 ${number}`,
-    caption: '박기범 · 정수연',
+    alt: `박기범, 정수연 웨딩 사진 ${number}`,
+    caption: '',
   };
 });
 
@@ -200,13 +200,13 @@ export function downloadWeddingIcs(): void {
   const icsLines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//SeojinJieunWedding//MobileInvitation//KO',
+    'PRODID:-//KibeomSooyeonWedding//MobileInvitation//KO',
     'BEGIN:VEVENT',
     'UID:kibeom-sooyeon-20270424@wedding.local',
     'DTSTAMP:20261125T000000Z',
     'DTSTART;TZID=Asia/Seoul:20270424T110000',
     'DTEND;TZID=Asia/Seoul:20270424T130000',
-    'SUMMARY:박기범 · 정수연 결혼식',
+    'SUMMARY:박기범, 정수연 결혼식',
     'LOCATION:경기도 성남시 수정구 위례대로 83 밀리토피아호텔 웨딩센터 2층 아이리스홀',
     'DESCRIPTION:2027년 4월 24일 토요일 오전 11시, 박기범과 정수연의 결혼식입니다.',
     'END:VEVENT',
