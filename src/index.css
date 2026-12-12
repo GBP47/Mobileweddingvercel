@@ -1,14 +1,51 @@
 @import "tailwindcss";
 
+/* 마루부리: 페이지에 쓰인 글자만 남긴 서브셋 (scripts/subset-fonts 참고) */
+@font-face {
+  font-family: "MaruBuri";
+  src: url("/fonts/MaruBuri-Light.subset.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MaruBuri";
+  src: url("/fonts/MaruBuri-Regular.subset.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MaruBuri";
+  src: url("/fonts/MaruBuri-SemiBold.subset.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
 @theme {
-  --font-serif-kr: "Noto Serif KR", Georgia, serif;
-  --font-sans-kr: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* 사진 속 스튜디오에서 가져온 색 */
+  --color-wall: #ecedea;   /* 회백색 스튜디오 벽: 페이지 배경 */
+  --color-paper: #f7f7f5;  /* 정보 영역 */
+  --color-ink: #2b2a2c;    /* 수트 차콜: 본문·제목 */
+  --color-mute: #76767a;   /* 보조 글씨 */
+  --color-line: #d4d5d1;   /* 구분선 */
+  --color-rose: #b88a8e;   /* 부케 장미: 강조는 이것 하나 */
+
+  --font-serif-kr: "MaruBuri", "Nanum Myeongjo", serif;
+  --font-sans-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans-kr);
+    background: var(--color-wall);
+    color: var(--color-ink);
+    word-break: keep-all;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -31,4 +68,22 @@
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 첫 화면에서 이름이 한 번만 천천히 드러나는 장면 */
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.ink-in {
+  animation: ink-in 1.6s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.ink-in-late {
+  animation: ink-in 1.6s 0.5s cubic-bezier(0.2, 0.6, 0.2, 1) both;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUp, Check, MessageCircle, Pause, Share2, Volume2 } from 'lucide-react';
+import { Check, MessageCircle, Pause, Volume2 } from 'lucide-react';
 import { AccountsSection } from './components/AccountsSection';
 import { CeremonySection } from './components/CeremonySection';
 import { HeroCover } from './components/HeroCover';
@@ -60,7 +60,7 @@ export default function App() {
   const handleCopyUrl = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setShareFeedback('링크가 복사되었습니다.');
+      setShareFeedback('링크를 복사했어요.');
       setTimeout(() => setShareFeedback(null), 2500);
     } catch {
       setShareFeedback(null);
@@ -68,10 +68,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-zinc-900">
+    <div className="min-h-screen bg-wall text-ink">
       {/* Minimal Sticky Top Bar */}
       <header
-        className={`fixed top-0 left-0 right-0 z-40 h-[50px] bg-[#FAF8F5]/92 backdrop-blur-md border-b border-stone-200/80 transition-all duration-200 ${
+        className={`fixed top-0 left-0 right-0 z-40 h-[50px] bg-wall/90 backdrop-blur-md border-b border-line transition-all duration-200 ${
           showStickyNav
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-2 pointer-events-none'
@@ -84,14 +84,14 @@ export default function App() {
               e.preventDefault();
               scrollToSection('top');
             }}
-            className="font-editorial text-sm font-medium text-zinc-900 whitespace-nowrap shrink-0"
+            className="font-editorial text-[14px] text-ink whitespace-nowrap shrink-0"
           >
-            {WEDDING_DATA.groom.firstName} · {WEDDING_DATA.bride.firstName}
+            {WEDDING_DATA.groom.firstName}, {WEDDING_DATA.bride.firstName}
           </a>
 
           <nav
             aria-label="청첩장 메뉴"
-            className="flex items-center gap-4 md:gap-6 text-xs md:text-sm text-stone-600"
+            className="flex items-center gap-4 md:gap-6 text-[12px] md:text-sm text-mute"
           >
             <a
               href="#ceremony"
@@ -99,7 +99,7 @@ export default function App() {
                 e.preventDefault();
                 scrollToSection('ceremony');
               }}
-              className="min-h-[44px] inline-flex items-center hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] inline-flex items-center hover:text-ink transition-colors whitespace-nowrap shrink-0"
             >
               모시는 글
             </a>
@@ -109,7 +109,7 @@ export default function App() {
                 e.preventDefault();
                 scrollToSection('map');
               }}
-              className="min-h-[44px] inline-flex items-center hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] inline-flex items-center hover:text-ink transition-colors whitespace-nowrap shrink-0"
             >
               오시는 길
             </a>
@@ -119,7 +119,7 @@ export default function App() {
                 e.preventDefault();
                 scrollToSection('accounts');
               }}
-              className="min-h-[44px] inline-flex items-center hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] inline-flex items-center hover:text-ink transition-colors whitespace-nowrap shrink-0"
             >
               마음 전하실 곳
             </a>
@@ -129,7 +129,7 @@ export default function App() {
             type="button"
             onClick={() => void handleToggleMusic()}
             aria-label={musicPlaying ? '배경음악 끄기' : '배경음악 켜기'}
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center text-zinc-700 hover:text-zinc-950 cursor-pointer shrink-0"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink/70 hover:text-ink cursor-pointer shrink-0"
           >
             {musicPlaying ? (
               <Pause className="w-4 h-4" aria-hidden="true" />
@@ -143,9 +143,9 @@ export default function App() {
       {shareFeedback && (
         <div
           role="status"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-4 py-3 bg-zinc-900 text-white text-xs md:text-sm shadow-lg flex items-center gap-2"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-4 py-3 bg-ink text-paper text-[13px] flex items-center gap-2"
         >
-          <Check className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+          <Check className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           <span>{shareFeedback}</span>
         </div>
       )}
@@ -174,44 +174,37 @@ export default function App() {
         onClose={() => setSlideshow((prev) => ({ ...prev, isOpen: false }))}
       />
 
-      {/* Quiet Editorial Footer */}
-      <footer className="border-t border-stone-200/80 pt-12 px-6 pb-[calc(env(safe-area-inset-bottom,0px)+5rem)]">
-        <div className="max-w-3xl mx-auto flex flex-col items-center text-center gap-6">
-          <div>
-            <p className="font-editorial text-sm font-medium text-zinc-900">
-              {WEDDING_DATA.groom.fullName} · {WEDDING_DATA.bride.fullName}
-            </p>
-            <p className="text-xs text-stone-500 mt-1 tabular-nums">
-              {WEDDING_DATA.date.shortDate} · {WEDDING_DATA.venue.fullName}
-            </p>
-          </div>
+      <footer className="bg-paper px-7 pt-14 pb-[calc(env(safe-area-inset-bottom,0px)+3.5rem)]">
+        <div className="max-w-md mx-auto">
+          <p className="font-editorial text-[17px] text-ink">
+            {WEDDING_DATA.groom.fullName}, {WEDDING_DATA.bride.fullName}
+          </p>
+          <p className="mt-1 text-[13px] text-mute">
+            {WEDDING_DATA.date.displayFull}
+          </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="mt-8 flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => void handleKakaoShare()}
-              className="min-h-[42px] px-4 py-2 bg-[#FEE500] text-[#191919] text-xs font-medium hover:brightness-95 inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-4 bg-[#FEE500] text-[#191919] text-[13px] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>카카오톡 공유</span>
+              <span>카카오톡으로 보내기</span>
             </button>
-
             <button
               type="button"
               onClick={() => void handleCopyUrl()}
-              className="min-h-[42px] px-4 py-2 border border-stone-300 bg-white text-xs font-medium text-zinc-800 hover:bg-stone-50 inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-4 border border-line text-[13px] text-ink hover:border-ink/40 cursor-pointer"
             >
-              <Share2 className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
-              <span>청첩장 주소 복사</span>
+              링크 복사
             </button>
-
             <button
               type="button"
               onClick={() => scrollToSection('top')}
-              aria-label="맨 위로"
-              className="min-h-[42px] min-w-[42px] border border-stone-300 bg-white text-zinc-700 hover:bg-stone-50 flex items-center justify-center cursor-pointer"
+              className="ml-auto min-h-[44px] px-1 text-[13px] text-mute underline decoration-mute/40 underline-offset-[6px] hover:text-ink cursor-pointer"
             >
-              <ArrowUp className="w-4 h-4" aria-hidden="true" />
+              처음으로
             </button>
           </div>
         </div>

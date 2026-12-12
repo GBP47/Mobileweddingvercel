@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ChevronDown, Copy } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 
 export function AccountsSection() {
@@ -17,85 +17,74 @@ export function AccountsSection() {
   };
 
   return (
-    <section
-      id="accounts"
-      className="pt-6 pb-10 md:pt-8 md:pb-12 px-6 max-w-3xl mx-auto"
-      aria-labelledby="accounts-heading"
-    >
+    <section id="accounts" className="px-7 pt-20 pb-20" aria-labelledby="accounts-heading">
       <div className="max-w-md mx-auto">
-        <div className="text-center mb-5">
-          <h2
-            id="accounts-heading"
-            className="font-editorial text-lg md:text-xl font-medium text-zinc-900 mb-2 tracking-wide"
-          >
-            마음 전하실 곳
-          </h2>
-          <p className="text-xs md:text-sm text-stone-500">
-            축하해 주시는 마음만으로도 큰 기쁨입니다.
-            <br />
-            부득이하게 참석이 어려우신 분들을 위해 계좌번호를 함께 남깁니다.
-          </p>
-        </div>
+        <h2 id="accounts-heading" className="font-editorial text-[20px] text-ink mb-4">
+          마음 전하실 곳
+        </h2>
+        <p className="text-[14px] text-ink/75 leading-[1.7] mb-8">
+          축하해 주시는 마음만으로도 큰 기쁨입니다.
+          <br />
+          부득이하게 참석이 어려우신 분들을 위해 계좌번호를 함께 남깁니다.
+        </p>
 
-        <div className="border-y border-stone-200/80 divide-y divide-stone-200/80">
+        <div className="border-t border-ink/80">
           {(['groom', 'bride'] as const).map((side) => {
             const isOpen = openAccountSide === side;
+            const panelId = `accounts-${side}`;
             const sideAccounts = WEDDING_DATA.accounts.filter((a) => a.side === side);
             return (
-              <div key={side}>
+              <div key={side} className="border-b border-line">
                 <button
                   type="button"
                   onClick={() => setOpenAccountSide(isOpen ? null : side)}
                   aria-expanded={isOpen}
-                  className="w-full min-h-[54px] py-4 px-1 flex items-center justify-between text-left text-sm text-zinc-900 hover:text-zinc-600 transition-colors cursor-pointer"
+                  aria-controls={panelId}
+                  className="w-full min-h-[56px] flex items-center justify-between text-left text-[15px] text-ink cursor-pointer"
                 >
-                  <span>{side === 'groom' ? '신랑 측 계좌번호' : '신부 측 계좌번호'}</span>
+                  <span>{side === 'groom' ? '신랑 측' : '신부 측'}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-stone-400 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-mute transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
+                    strokeWidth={1.5}
                     aria-hidden="true"
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="pb-4 space-y-2.5">
+                  <ul id={panelId} className="pb-3">
                     {sideAccounts.map((acc) => {
                       const isCopied = copiedAccount === acc.accountNumber;
                       return (
-                        <div
+                        <li
                           key={acc.accountNumber}
-                          className="py-2 px-1 flex items-center justify-between gap-4 text-sm"
+                          className="py-3 flex items-center justify-between gap-4 border-t border-line/70"
                         >
                           <div className="min-w-0">
-                            <p className="text-xs text-stone-500">
-                              {acc.roleLabel} · {acc.holder}
+                            <p className="text-[13px] text-mute">
+                              {acc.roleLabel} <span className="text-ink/85">{acc.holder}</span>
                             </p>
-                            <p className="text-zinc-900 tabular-nums truncate mt-0.5">
+                            <p className="text-[14px] text-ink tabular-nums mt-0.5 truncate">
                               {acc.bank} {acc.accountNumber}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => void handleCopyAccount(acc.accountNumber)}
-                            className="min-h-[38px] px-3 py-1.5 border border-stone-300 rounded text-xs text-zinc-700 hover:bg-stone-100 inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                            aria-label={`${acc.holder} 계좌번호 복사`}
+                            className={`min-h-[36px] min-w-[64px] px-3 text-[12px] border transition-colors shrink-0 cursor-pointer ${
+                              isCopied
+                                ? 'border-ink bg-ink text-paper'
+                                : 'border-line text-ink/80 hover:border-ink/40'
+                            }`}
                           >
-                            {isCopied ? (
-                              <>
-                                <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                                <span className="text-emerald-700">복사됨</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                                <span>복사</span>
-                              </>
-                            )}
+                            {isCopied ? '복사했어요' : '복사'}
                           </button>
-                        </div>
+                        </li>
                       );
                     })}
-                  </div>
+                  </ul>
                 )}
               </div>
             );
